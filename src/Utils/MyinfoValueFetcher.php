@@ -160,7 +160,13 @@ class MyinfoValueFetcher
      */
     public function ownerPrivate($key = 'value'): ?bool
     {
-        return (bool) Arr::get($this->myinfoData, "ownerprivate.{$key}");
+        $ownerPrivate = Arr::get($this->myinfoData, "ownerprivate.{$key}");
+
+        if ($ownerPrivate === null) {
+            return null;
+        }
+
+        return (bool) $ownerPrivate;
     }
 
     public function employment(string $key = 'value'): ?string
