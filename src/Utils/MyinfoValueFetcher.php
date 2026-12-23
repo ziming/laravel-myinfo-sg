@@ -158,7 +158,7 @@ class MyinfoValueFetcher
     /**
      * Private Residential Property
      */
-    public function ownerPrivate($key = 'value'): bool
+    public function ownerPrivate($key = 'value'): ?bool
     {
         return (bool) Arr::get($this->myinfoData, "ownerprivate.{$key}");
     }
